@@ -147,23 +147,35 @@
     if (!input.value && document.activeElement !== input) setDemo(true);
   });
 
+  // 한/영 키는 입력기와 키보드에 따라 이름이 다르게 들어온다. 오른쪽 Alt 자리에 있으면 입력기가 처리한 키(Process)로 오기도 한다.
+  const isHanKey = e => e.code === 'Lang1' || e.key === 'HangulMode' || e.keyCode === 21 || (e.code === 'AltRight' && e.key === 'Process');
+  // switched: 한/영을 바꾼 뒤 아직 글자를 치지 않았다. 조합하던 한글이 이때 확정돼도 배지를 되돌리지 않는다.
+  let hanDown = false, switched = false;
+  function switchHan() { hangul = !hangul; switched = true; press(keyHan); }
+
   input.addEventListener('keydown', e => {
     caps = e.getModifierState('CapsLock');
     if (e.key === 'CapsLock' && !e.repeat) press(keyCaps);
-    if (e.code === 'Lang1' || e.key === 'HangulMode') { if (!e.repeat) { hangul = !hangul; press(keyHan); } }
+    if (isHanKey(e)) { hanDown = true; if (!e.repeat) switchHan(); }
     else if (/^Key/.test(e.code) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      switched = false;
       if (e.key === 'Process' || e.isComposing || /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(e.key)) hangul = true;
       else if (/^[a-z]$/i.test(e.key)) hangul = false;
     }
     show();
   });
   // Caps Lock은 누를 때와 뗄 때의 값이 달라 뗄 때 한 번 더 확인한다.
-  input.addEventListener('keyup', e => { caps = e.getModifierState('CapsLock'); show(); });
+  input.addEventListener('keyup', e => {
+    caps = e.getModifierState('CapsLock');
+    // 누를 때는 알려 주지 않고 뗄 때만 알려 주는 경우
+    if (isHanKey(e)) { if (!hanDown) switchHan(); hanDown = false; }
+    show();
+  });
 
   input.addEventListener('input', e => {
     if (demo) setDemo(false);
     // 휴대폰 키보드는 어떤 키인지 알려 주지 않으므로 들어온 글자로 정한다.
-    if (e.data && e.inputType !== 'insertFromPaste') {
+    if (e.data && e.inputType !== 'insertFromPaste' && !switched) {
       const c = e.data.slice(-1);
       if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(c)) hangul = true;
       else if (/[a-z]/i.test(c)) hangul = false;
