@@ -1,0 +1,5 @@
+# 일반 검색과 AI 수집을 모두 허용한다
+User-agent: *
+Allow: /
+
+Sitemap: https://caretbadge.github.io/sitemap.xml
