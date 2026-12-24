@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/caretbadge-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -35,8 +35,9 @@
 <main id="main">
 <section class="hero">
 <h1>커서 옆<br>한/영 표시</h1>
-<p class="lead">Windows 11에서 글을 칠 때 커서 옆에 한글은 가, 영문은 A로 표시합니다.</p>
-<div class="actions"><button class="pill light" type="button" id="try">직접 입력해 보기</button><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a></div>
+<p class="lead">한글인지 영문인지, <span>커서 옆에서 바로 확인해 보세요.</span></p>
+<div class="actions"><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a><button class="pill light" type="button" id="try">직접 입력해 보기</button></div>
+<p class="os">Windows 11 지원</p>
 
 <div class="stage">
 <div class="deco" aria-hidden="true">
@@ -69,12 +70,9 @@
 <section class="wrap apps" id="apps">
 <h2 class="sr">사용 화면</h2>
 <div class="list" id="list">
-<div class="item"><h3><button type="button" aria-controls="app0">메모장</button></h3>
-<div class="more" id="app0"><div><p>일정을 한글로 적다가 마지막 줄에서 Cafe를 영문으로 입력합니다. 배지가 가에서 A로 바뀝니다.</p></div></div></div>
-<div class="item"><h3><button type="button" aria-controls="app1">Chrome</button></h3>
-<div class="more" id="app1"><div><p>주소창을 누르면 A가 나타납니다. 한글로 바꾸고 강릉 날씨를 입력합니다.</p></div></div></div>
-<div class="item"><h3><button type="button" aria-controls="app2">VS Code</button></h3>
-<div class="more" id="app2"><div><p>코드는 영문으로, 따옴표 안의 강릉은 한글로 입력합니다.</p></div></div></div>
+<div class="item"><h3><button type="button" aria-controls="video">메모장</button></h3></div>
+<div class="item"><h3><button type="button" aria-controls="video">Chrome</button></h3></div>
+<div class="item"><h3><button type="button" aria-controls="video">VS Code</button></h3></div>
 </div>
 <figure>
 <video id="video" src="media/typing.mp4" poster="media/typing.webp" width="760" height="440" muted playsinline preload="metadata" aria-label="메모장, Chrome 주소창, VS Code에서 한글과 영문을 바꿔 가며 입력하는 화면. 커서 옆 배지가 가와 A로 바뀐다."></video>
@@ -83,7 +81,7 @@
 </section>
 
 <section class="settings" id="settings">
-<h2>설정</h2>
+<h2>커스터마이징</h2>
 <div class="arrows" id="arrows" hidden>
 <button type="button" aria-label="이전 카드"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
 <button type="button" aria-label="다음 카드"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
@@ -109,7 +107,33 @@
 <li><h3>위치</h3><p>커서 오른쪽 아래와 오른쪽 위 중에서 정합니다.</p>
 <div class="art places" aria-hidden="true"><span>강릉<i></i><b class="badge"></b></span><span class="up">강릉<i></i><b class="badge"></b></span></div></li>
 </ul>
-<img class="window" src="media/settings.webp" width="546" height="763" loading="lazy" alt="CaretBadge 설정 창. 위쪽에 밝은 배경과 어두운 배경의 미리보기가 있고 아래에 모양, 크기, 불투명도, 색상, 간격, 위치 설정이 있다.">
+<form class="win" id="win" autocomplete="off" aria-label="배지 설정 해 보기" hidden>
+<div class="winbar" aria-hidden="true"><img src="icon.svg" width="16" height="16" alt="">CaretBadge 설정<svg viewBox="0 0 92 12" width="92" height="12"><path d="M1 6.5h10M41.5 1.5h9v9h-9zM81 1l10 10M91 1L81 11"/></svg></div>
+<div class="winbody">
+<div class="seg" role="radiogroup" aria-label="미리 볼 상태"><label><input type="radio" name="state" value="ko" checked>한글</label><label><input type="radio" name="state" value="en">영문</label><label><input type="radio" name="state" value="caps">Caps Lock</label></div>
+<div class="pvs" aria-hidden="true"><div class="pv light"><span>메모장</span><div class="line"><span class="sample">안녕하세요</span><i></i><b class="badge"></b></div></div><div class="pv dark"><span>VS Code</span><div class="line"><span class="sample">안녕하세요</span><i></i><b class="badge"></b></div></div></div>
+<div class="card"><div class="row stack" role="radiogroup" aria-label="배지 모양"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l6 3v7l-6 3-6-3v-7zM2 4.5l6 3 6-3M8 7.5v7"/></svg><span>배지 모양</span><div class="choices"><label><input type="radio" name="shape" value="drop" checked><b class="drop"></b>물방울</label><label><input type="radio" name="shape" value="round"><b class="round"></b>원형</label><label><input type="radio" name="shape" value="square"><b class="square"></b>둥근 사각형</label></div></div></div>
+<div class="card"><label class="row slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M9 2h5v5M2 9v5h5"/></svg><span>크기</span><input type="range" name="scale" min="50" max="300" step="10" value="100"><output>100%</output></label>
+<label class="row slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l6 3-6 3-6-3zM2 8l6 3 6-3M2 11l6 3 6-3"/></svg><span>배경 불투명도</span><input type="range" name="alpha" min="10" max="100" step="5" value="60"><output>60%</output></label></div>
+<div class="card"><label class="row"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13c1.5 0 1.5-1.5 1-2.5s0-2 1.5-2h2c1.5 0 2-1 2-2.200C14.5 4 11.5 1.5 8 1.5zM4.5 7.5h.01M6.5 4.5h.01M10 4.5h.01"/></svg><span>색상 테마</span><span class="pick"><span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></span><select name="theme"><option style="--a:#3a6fd8;--b:#d97706;--c:#c2185b" value="#3a6fd8,#d97706,#c2185b" selected>기본</option><option style="--a:#60a5fa;--b:#fbbf24;--c:#f472b6" value="#60a5fa,#fbbf24,#f472b6">파스텔</option><option style="--a:#1e293b;--b:#64748b;--c:#dc2626" value="#1e293b,#64748b,#dc2626">모노톤</option><option style="--a:#2e7d32;--b:#b45309;--c:#be123c" value="#2e7d32,#b45309,#be123c">포레스트</option><option style="--a:#0d9488;--b:#ea580c;--c:#7c3aed" value="#0d9488,#ea580c,#7c3aed">에메랄드</option><option style="--a:#f97316;--b:#a855f7;--c:#dc2626" value="#f97316,#a855f7,#dc2626">선셋</option><option style="--a:#06b6d4;--b:#8b5cf6;--c:#ec4899" value="#06b6d4,#8b5cf6,#ec4899">사이버</option><option style="--a:#10b981;--b:#6366f1;--c:#f43f5e" value="#10b981,#6366f1,#f43f5e">민트 베리</option><option style="--a:#57534e;--b:#ca8a04;--c:#9f1239" value="#57534e,#ca8a04,#9f1239">빈티지</option><option style="--a:#005ab5;--b:#374151;--c:#dc3220" value="#005ab5,#374151,#dc3220">고대비</option><option value="">사용자 지정</option></select></span></label></div>
+<div class="card"><div class="row stack" role="group" aria-label="색상 지정"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 4l3 3M10.5 5.5l-7 7-1.5 1.5M8 5.5l-5.5 5.5V13.5H5L10.5 8M10 3.5l1.5-1.5a1.700 1.700 0 0 1 2.5 2.5L12.5 6z"/></svg><span>색상 지정</span><div class="colors"><label><input type="color" name="ko" value="#3a6fd8">한글</label><label><input type="color" name="en" value="#d97706">영문</label><label><input type="color" name="caps" value="#c2185b">Caps Lock</label></div></div></div>
+<div class="card"><label class="row slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14M5 4L1 8l4 4M11 4l4 4-4 4"/></svg><span>가로 간격</span><input type="range" name="gapx" min="0" max="20" step="1" value="2"><output>2 px</output></label>
+<label class="row slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M4 5l4-4 4 4M4 11l4 4 4-4"/></svg><span>세로 간격</span><input type="range" name="gapy" min="0" max="20" step="1" value="2"><output>2 px</output></label>
+<label class="row"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM8 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"/></svg><span>위치</span><span class="pick"><select name="place"><option value="below" selected>커서 오른쪽 아래</option><option value="above">커서 오른쪽 위</option></select></span></label></div>
+</div>
+<div class="winfoot"><button type="reset">기본값으로</button></div>
+</form>
+<noscript><img class="window" src="media/settings.webp" width="546" height="763" loading="lazy" alt="CaretBadge 설정 창. 위쪽에 밝은 배경과 어두운 배경의 미리보기가 있고 아래에 모양, 크기, 불투명도, 색상, 간격, 위치 설정이 있다."></noscript>
+</section>
+
+<section class="wrap text" id="install">
+<h2>Windows 11에서 무료로 시작하세요</h2>
+<div>
+<p><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a></p>
+<p>Windows에서 버튼을 누르면 설치 파일을 내려받습니다. <a href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Microsoft Store 페이지</a>에서 설치할 수도 있습니다.</p>
+<p>무료. Windows 11 64비트. 한국어 Microsoft 입력기와 영어 키보드를 지원합니다.</p>
+<p>처음 실행하면 환영 창이 열리고 작업 표시줄 오른쪽에 아이콘이 생깁니다. 배지 끄기, 설정, 종료는 이 아이콘을 눌러서 합니다. Windows를 켤 때 함께 실행할지는 환영 창에서 고릅니다.</p>
+</div>
 </section>
 
 <section class="wrap text" id="privacy">
@@ -120,16 +144,6 @@
 <p><a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a></p>
 </div>
 </section>
-
-<section class="wrap text" id="install">
-<h2>설치</h2>
-<div>
-<p><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a></p>
-<p>Windows에서 버튼을 누르면 설치 파일을 내려받습니다. <a href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Microsoft Store 페이지</a>에서 설치할 수도 있습니다.</p>
-<p>무료. Windows 11 64비트. 한국어 Microsoft 입력기와 영어 키보드를 지원합니다.</p>
-<p>처음 실행하면 환영 창이 열리고 작업 표시줄 오른쪽에 아이콘이 생깁니다. 배지 끄기, 설정, 종료는 이 아이콘을 눌러서 합니다. Windows를 켤 때 함께 실행할지는 환영 창에서 고릅니다.</p>
-</div>
-</section>
 </main>
 
 <footer>
@@ -137,6 +151,6 @@
 <a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfiV-cUS2V1qbjBLYFLqLvAKauqOTU5kltQAujyNuQDCvdOBg/viewform">의견 보내기</a>
 </footer>
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

@@ -179,10 +179,10 @@
   setDemo(!input.value && document.activeElement !== input);
   document.fonts.ready.then(() => move(true));
 
-  // 녹화 영상: 파일 하나에 세 프로그램이 이어져 있어 구간을 나눠 반복한다.
+  // 녹화 영상: 파일 하나에 세 프로그램이 이어져 있어 구간을 나눠 차례로 보여 준다.
   const video = $('video'), toggle = $('toggle'), list = $('list');
   const parts = [[0, 6.55], [6.68, 12.28], [12.42, 17.95]];
-  const items = [...list.children];
+  const items = [...list.querySelectorAll('.item')];
   let part = 0, held = still.matches, inView = false;
 
   const sync = () => { toggle.textContent = video.paused ? '재생' : '정지'; };
@@ -191,22 +191,35 @@
     part = i;
     items.forEach((el, n) => {
       el.classList.toggle('on', n === i);
-      el.querySelector('button').setAttribute('aria-expanded', n === i);
+      el.querySelector('button').setAttribute('aria-pressed', n === i);
     });
   }
+  function fill() {
+    const [from, to] = parts[part];
+    items[part].style.setProperty('--p', Math.min(1, Math.max(0, (video.currentTime - from) / (to - from))));
+  }
   items.forEach((el, i) => el.querySelector('button').addEventListener('click', () => {
-    list.classList.add('moved');
     choose(i);
     // 멈춘 상태에서는 배지가 보이는 장면을 보여 준다.
     video.currentTime = held ? parts[i][1] - .3 : parts[i][0];
+    fill();
     play();
   }));
   list.classList.add('ready');
   choose(0);
 
+  // 한 프로그램이 끝나면 다음 프로그램으로 넘어간다.
+  function nextPart() {
+    choose((part + 1) % parts.length);
+    video.currentTime = parts[part][0];
+  }
+
   function loop() {
-    if (!video.paused && (video.currentTime >= parts[part][1] || video.currentTime < parts[part][0] - .2)) video.currentTime = parts[part][0];
-    if (!video.paused) requestAnimationFrame(loop);
+    if (video.paused) return;
+    if (video.currentTime >= parts[part][1]) nextPart();
+    else if (video.currentTime < parts[part][0] - .2) video.currentTime = parts[part][0];
+    fill();
+    requestAnimationFrame(loop);
   }
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
@@ -215,7 +228,7 @@
   });
   video.addEventListener('play', () => { sync(); loop(); });
   video.addEventListener('pause', sync);
-  video.addEventListener('ended', () => { video.currentTime = parts[part][0]; play(); });
+  video.addEventListener('ended', () => { nextPart(); play(); });
   new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     inView ? play() : video.pause();
@@ -233,4 +246,123 @@
   after.addEventListener('click', () => slide(1));
   cards.addEventListener('scroll', ends, { passive: true });
   new ResizeObserver(ends).observe(cards);
+})();
+
+// 직접 바꿔 보는 설정 창. 범위와 미리보기 배치는 앱의 SettingsWindow와 같다.
+(() => {
+  const win = document.getElementById('win'), f = win.elements;
+  const dots = document.getElementById('dots').children;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const lines = [...win.querySelectorAll('.line')].map(line => ({
+    text: line.querySelector('.sample'), badge: line.querySelector('.badge'),
+  }));
+  // 앱과 같은 예문. 한글은 두벌식 조합 순서로 치고, 지울 때는 '요'만 두 번에 나눈다.
+  const spell = word => [...word].map((_, i) => word.slice(0, i + 1));
+  const frames = {
+    ko: ['ㅇ', '아', '안', '안ㄴ', '안녀', '안녕', '안녕ㅎ', '안녕하', '안녕핫', '안녕하세', '안녕하셍', '안녕하세요'],
+    en: spell('hello'), caps: spell('WORLD'),
+  };
+  const erase = {
+    ko: ['안녕하세ㅇ', '안녕하세', '안녕하', '안녕', '안', ''],
+    en: ['hell', 'hel', 'he', 'h', ''], caps: ['WORL', 'WOR', 'WO', 'W', ''],
+  };
+  let timer = 0, step = 0, erasing = true, seen = false;
+  const colors = () => [f.ko.value, f.en.value, f.caps.value];
+  let custom = '';
+
+  // 배지는 글자 폭이 바뀐 만큼을 0.1초 동안 따라간다.
+  function write(text, follow) {
+    for (const { text: el, badge } of lines) {
+      const before = el.offsetWidth;
+      el.textContent = text;
+      if (!follow) continue;
+      const left = (parseFloat(getComputedStyle(badge).translate) || 0) + before - el.offsetWidth;
+      if (left && Math.abs(left) <= 30) badge.animate([{ translate: left + 'px' }, { translate: '0px' }], { duration: 100, easing: 'cubic-bezier(.5,1,.89,1)' });
+    }
+  }
+
+  function type() {
+    const state = f.state.value, list = (erasing ? erase : frames)[state];
+    write(list[step++], true);
+    let wait = state === 'ko' ? (erasing ? 90 : 135) : (erasing ? 120 : 220);
+    if (step === list.length) { wait = erasing ? 420 : 1250; erasing = !erasing; step = 0; }
+    timer = setTimeout(type, wait);
+  }
+
+  // 예문을 다 친 상태에서 시작한다. 화면에 보이지 않거나 동작 줄이기를 켰으면 멈춘다.
+  function play() {
+    clearTimeout(timer);
+    write(frames[f.state.value].at(-1));
+    erasing = true;
+    step = 0;
+    if (seen && !document.hidden && !still.matches) timer = setTimeout(type, 1250);
+  }
+
+  // 선택 테두리가 이전 항목에서 미끄러져 온다.
+  const picked = { state: null, shape: null };
+  function slide(name) {
+    const next = win.querySelector(`[name=${name}]:checked`).parentElement, prev = picked[name];
+    picked[name] = next;
+    if (!prev || prev === next || still.matches) return;
+    const a = prev.getBoundingClientRect(), b = next.getBoundingClientRect();
+    if (a.top !== b.top) return;
+    next.animate([{ transform: `translateX(${a.left - b.left}px) scaleX(${a.width / b.width})` }, { transform: 'none' }],
+      { duration: 180, easing: 'cubic-bezier(.33,1,.68,1)', pseudoElement: '::before' });
+  }
+
+  function draw() {
+    const state = f.state.value, size = 18 * f.scale.value / 100;
+    const gx = +f.gapx.value, gy = +f.gapy.value;
+    const alpha = Math.round(f.alpha.value * 2.55).toString(16).padStart(2, '0');
+    const height = Math.max(100, 24 + 2 * Math.ceil(size + gy));
+    const width = Math.ceil(5 * 17 + 4 + gx + size);
+    for (const pv of win.querySelectorAll('.pv')) {
+      const line = pv.querySelector('.line'), badge = pv.querySelector('.badge');
+      pv.classList.toggle('above', f.place.value === 'above');
+      badge.className = 'badge ' + f.shape.value;
+      badge.dataset.s = state;
+      badge.style.cssText = `--z:${size}px;--gx:${gx}px;--gy:${gy}px;background:${f[state].value}${alpha}`;
+      line.style.height = height + 'px';
+      line.style.minWidth = width + 'px';
+      // 큰 배지일 때만 예문까지 함께 줄여 카드 안에 맞춘다.
+      line.style.scale = Math.min(1, 100 / height, (pv.clientWidth - 20) / line.offsetWidth);
+    }
+    for (const r of win.querySelectorAll('[type=range]')) {
+      const p = (r.value - r.min) / (r.max - r.min);
+      r.style.setProperty('--p', `calc(10px + (100% - 20px) * ${p})`);
+      r.nextElementSibling.textContent = r.value + (r.name.startsWith('gap') ? ' px' : '%');
+    }
+    colors().forEach((c, i) => { dots[i].style.background = c; });
+    slide('state');
+    slide('shape');
+  }
+
+  win.addEventListener('input', e => {
+    const before = picked.state;
+    if (e.target.name === 'theme') {
+      const next = e.target.value || custom;
+      if (next) [f.ko.value, f.en.value, f.caps.value] = next.split(',');
+    } else if (e.target.type === 'color') {
+      const now = colors().join();
+      f.theme.value = now;
+      if (f.theme.selectedIndex < 0) { f.theme.value = ''; custom = now; }
+      // 고치는 색이 미리보기에 보이게 상태도 맞춘다.
+      f.state.value = e.target.name;
+    }
+    draw();
+    if (picked.state !== before) play();
+  });
+  win.addEventListener('reset', () => {
+    const state = f.state.value;
+    custom = '';
+    setTimeout(() => { f.state.value = state; draw(); });
+  });
+  win.addEventListener('submit', e => e.preventDefault());
+  win.hidden = false;
+  play();
+  draw();
+  addEventListener('resize', draw);
+  document.addEventListener('visibilitychange', play);
+  still.addEventListener('change', play);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }).observe(win.querySelector('.pvs'));
 })();
