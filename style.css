@@ -30,6 +30,8 @@ nav a:hover{color:var(--ink)}
 .pill{display:inline-block;padding:10px 21px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:1rem;line-height:1.4;text-decoration:none}
 .pill.small{padding:7px 14px;font-size:.9375rem}
 .pill:hover{background:#3a3a3a}
+.pill.light{background:var(--soft);color:var(--ink)}
+.pill.light:hover{background:#e6e6e6}
 .pill,.arrows button{transition:scale .16s var(--out),background-color .15s ease}
 .pill:active,.arrows button:not([aria-disabled=true]):active{scale:.97}
 
@@ -37,7 +39,7 @@ nav a:hover{color:var(--ink)}
 .hero{padding-top:clamp(56px,7vh,64px);text-align:center}
 h1{font-size:clamp(2.5625rem,7vw,6.25rem);line-height:1.04;font-weight:600;letter-spacing:-.05em}
 .lead{margin:20px auto 0;padding-inline:var(--side);text-wrap:balance}
-.actions{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:24px}
 .actions a{padding:10px 20px;text-decoration:none}
 .actions a:hover{text-decoration:underline}
 
@@ -147,6 +149,11 @@ figcaption button{flex:none;padding-block:0}
 .text p+p{margin-top:1em}
 ms-store-badge{display:block;min-height:64px;margin-bottom:1em}
 ms-store-badge::part(img){height:64px}
+.actions ms-store-badge{width:161px;height:44px;min-height:0;margin:0}
+.actions ms-store-badge::part(img){height:44px}
+/* 버튼 스크립트가 막혔을 때만 안의 링크가 잠시 뒤 나타난다 */
+ms-store-badge:not(:defined) a{animation:late 0s 2s both}
+@keyframes late{from{visibility:hidden}}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(96px,15vh,152px);padding:28px var(--side) 40px;border-top:1px solid var(--line);font-size:.9375rem}
 footer p{margin-right:auto;font-weight:600}
 

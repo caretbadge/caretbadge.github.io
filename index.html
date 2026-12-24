@@ -20,6 +20,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/caretbadge-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="module" async src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
 </head>
 <body>
 <header class="top">
@@ -36,7 +37,7 @@
 <section class="hero">
 <h1>커서 옆<br>한/영 표시</h1>
 <p class="lead">Windows 11에서 글을 칠 때 커서 옆에 한글은 가, 영문은 A로 표시합니다.</p>
-<p class="actions"><button class="pill" type="button" id="try">직접 입력해 보기</button><a href="#install">설치 안내</a></p>
+<div class="actions"><button class="pill light" type="button" id="try">직접 입력해 보기</button><ms-store-badge productid="9P3W7KSWB28F" productname="CaretBadge" window-mode="direct" theme="dark" language="ko"><a href="#install">설치 안내</a></ms-store-badge></div>
 
 <div class="stage">
 <div class="deco" aria-hidden="true">
@@ -124,7 +125,6 @@
 <section class="wrap text" id="install">
 <h2>설치</h2>
 <div>
-<script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
 <ms-store-badge productid="9P3W7KSWB28F" productname="CaretBadge" window-mode="direct" theme="dark" language="ko"></ms-store-badge>
 <p>Windows에서 버튼을 누르면 Microsoft의 설치 파일을 내려받습니다. 버튼이 보이지 않으면 <a href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Microsoft Store 페이지</a>에서 설치합니다.</p>
 <p>무료. Windows 11 64비트. 한국어 Microsoft 입력기와 영어 키보드를 지원합니다.</p>
