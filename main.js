@@ -6,6 +6,11 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const names = { ko: '한글', en: '영문', caps: '영문, Caps Lock 켜짐' };
 
+  // Windows에서는 설치 파일을 바로 내려받고, 다른 기기에서는 스토어 페이지를 연다.
+  if (navigator.userAgent.includes('Windows NT')) {
+    for (const link of document.querySelectorAll('[data-get]')) link.href = 'https://get.microsoft.com/installer/download/9P3W7KSWB28F';
+  }
+
   let demo = false, demoText = '';
   let hangul = true, caps = false;
   let x = 0, y = 0, toX = 0, toY = 0, last = 0, frame = 0;
