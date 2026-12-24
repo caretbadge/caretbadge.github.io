@@ -31,8 +31,6 @@ nav a:hover{color:var(--ink)}
 .pill{display:inline-block;padding:10px 21px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:1rem;line-height:1.4;text-decoration:none}
 .pill.small{padding:7px 14px;font-size:.9375rem}
 .pill:hover{background:#3a3a3a}
-.pill.light{background:var(--soft);color:var(--ink)}
-.pill.light:hover{background:#e6e6e6}
 .pill,.arrows button{transition:scale .16s var(--out),background-color .15s ease}
 .pill:active,.arrows button:not([aria-disabled=true]):active{scale:.97}
 
@@ -56,15 +54,9 @@ h1{font-size:clamp(2.5625rem,7vw,6.25rem);line-height:1.04;font-weight:600;lette
 .status{display:flex;justify-content:space-between;align-items:center;min-height:45px;padding:0 10px 0 clamp(20px,4vw,40px);border-top:1px solid var(--line);font-size:.875rem;color:var(--gray)}
 .status button,figcaption button{padding:6px 12px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 
-/* 입력칸: 글자를 똑같이 그린 .mirror로 커서 자리를 구한다. 자동 시연 때는 .mirror를 보여 준다 */
-.type{--big:clamp(2.125rem,5vw,4.5rem);position:relative;display:grid;min-height:clamp(230px,27vw,350px);cursor:text}
-.type textarea,.mirror{grid-area:1/1;font:400 var(--big)/1.6 var(--sans);letter-spacing:-.035em;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;padding:clamp(16px,3vw,32px) clamp(20px,4vw,40px) .7em;border:0}
-.type textarea{width:100%;min-width:0;resize:none;overflow:hidden;background:none;color:var(--ink);caret-color:var(--ink);outline:0}
-.type textarea::placeholder{color:#767676;opacity:1}
-.type.demo textarea::placeholder{color:transparent}
-.mirror{visibility:hidden;pointer-events:none}
-.type.demo .mirror{visibility:visible}
-.note:has(textarea:focus-visible){box-shadow:0 0 0 2px var(--ink),0 18px 50px #0000001f}
+/* 자동 시연: .mirror에 글자를 그리고 그 끝에서 커서 자리를 구한다 */
+.type{--big:clamp(2.125rem,5vw,4.5rem);position:relative;display:grid;min-height:clamp(230px,27vw,350px)}
+.mirror{grid-area:1/1;font:400 var(--big)/1.6 var(--sans);letter-spacing:-.035em;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;padding:clamp(16px,3vw,32px) clamp(20px,4vw,40px) .7em;border:0}
 .caret{position:absolute;left:0;top:0;width:2px;height:calc(var(--big)*1.16);background:var(--ink);pointer-events:none}
 
 /* 배지: 앱 기본 모양인 물방울 */

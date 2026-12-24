@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const box = $('type'), input = $('t'), mirror = $('mirror'), badge = $('badge'), caret = $('caret');
+  const box = $('type'), mirror = $('mirror'), badge = $('badge'), caret = $('caret');
   const stateText = $('state'), demoButton = $('demo'), keyHan = $('keyHan'), keyCaps = $('keyCaps');
   const mark = document.createElement('span');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,18 +11,16 @@
     for (const link of document.querySelectorAll('[data-get]')) link.href = 'https://get.microsoft.com/installer/download/9P3W7KSWB28F';
   }
 
-  let demo = false, demoText = '';
+  let demoText = '';
   let hangul = true, caps = false;
   let x = 0, y = 0, toX = 0, toY = 0, last = 0, frame = 0;
 
-  // 커서 앞뒤 글자를 똑같은 모양으로 그려 커서 자리를 잰다.
+  // 글자를 그리고 그 끝에서 커서 자리를 잰다.
   function measure() {
-    const text = demo ? demoText : input.value;
-    const at = demo ? text.length : input.selectionEnd;
     mark.textContent = '\u200b';
-    mirror.replaceChildren(text.slice(0, at), mark, text.slice(at) + '\u200b');
+    mirror.replaceChildren(demoText, mark);
     const m = mark.getClientRects()[0], b = box.getBoundingClientRect();
-    const size = parseFloat(getComputedStyle(input).fontSize);
+    const size = parseFloat(getComputedStyle(mirror).fontSize);
     const left = m.left - b.left, middle = m.top - b.top + m.height / 2;
     caret.style.transform = `translate(${left}px,${middle - size * .58}px)`;
     // 앱처럼 커서의 오른쪽 아래에 둔다. 오른쪽 끝에서는 창 밖으로 나가지 않게 한다.
@@ -108,19 +106,15 @@
 
   function run() {
     clearTimeout(timer);
-    if (demo && !stopped && seen && !document.hidden && !still.matches) timer = setTimeout(next, 120);
+    if (!stopped && seen && !document.hidden && !still.matches) timer = setTimeout(next, 120);
   }
 
-  function setDemo(on) {
-    demo = on;
-    clearTimeout(timer);
+  function start() {
     // 처음에는 기다리지 않고 바로 첫 글자를 친다.
     word = 0; at = 0; erasing = false; demoText = '';
     hangul = true; caps = false;
-    if (on && (still.matches || stopped)) { demoText = '강릉 여행'; at = words[0].frames.length; erasing = true; }
-    box.classList.toggle('demo', on);
-    caret.hidden = !on;
-    demoButton.hidden = !on || still.matches;
+    if (still.matches) { demoText = '강릉 여행'; at = words[0].frames.length; erasing = true; }
+    demoButton.hidden = still.matches;
     show();
     move(true);
     run();
@@ -132,63 +126,14 @@
     run();
   });
   document.addEventListener('visibilitychange', run);
-  still.addEventListener('change', () => { if (demo) setDemo(true); });
+  still.addEventListener('change', start);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(box);
 
-  // 직접 입력
-  $('try').addEventListener('click', () => {
-    input.focus({ preventScroll: true });
-    box.scrollIntoView({ block: 'center' });
-  });
-  box.addEventListener('click', () => input.focus());
-  input.addEventListener('focus', () => { demo ? setDemo(false) : move(); });
-  input.addEventListener('blur', () => {
-    // 다른 창으로 잠깐 옮긴 경우에는 activeElement가 그대로다.
-    if (!input.value && document.activeElement !== input) setDemo(true);
-  });
-
-  // 한/영 키는 입력기와 키보드에 따라 이름이 다르게 들어온다. 오른쪽 Alt 자리에 있으면 입력기가 처리한 키(Process)로 오기도 한다.
-  const isHanKey = e => e.code === 'Lang1' || e.key === 'HangulMode' || e.keyCode === 21 || (e.code === 'AltRight' && e.key === 'Process');
-  // switched: 한/영을 바꾼 뒤 아직 글자를 치지 않았다. 조합하던 한글이 이때 확정돼도 배지를 되돌리지 않는다.
-  let hanDown = false, switched = false;
-  function switchHan() { hangul = !hangul; switched = true; press(keyHan); }
-
-  input.addEventListener('keydown', e => {
-    caps = e.getModifierState('CapsLock');
-    if (e.key === 'CapsLock' && !e.repeat) press(keyCaps);
-    if (isHanKey(e)) { hanDown = true; if (!e.repeat) switchHan(); }
-    else if (/^Key/.test(e.code) && !e.ctrlKey && !e.altKey && !e.metaKey) {
-      switched = false;
-      if (e.key === 'Process' || e.isComposing || /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(e.key)) hangul = true;
-      else if (/^[a-z]$/i.test(e.key)) hangul = false;
-    }
-    show();
-  });
-  // Caps Lock은 누를 때와 뗄 때의 값이 달라 뗄 때 한 번 더 확인한다.
-  input.addEventListener('keyup', e => {
-    caps = e.getModifierState('CapsLock');
-    // 누를 때는 알려 주지 않고 뗄 때만 알려 주는 경우
-    if (isHanKey(e)) { if (!hanDown) switchHan(); hanDown = false; }
-    show();
-  });
-
-  input.addEventListener('input', e => {
-    if (demo) setDemo(false);
-    // 휴대폰 키보드는 어떤 키인지 알려 주지 않으므로 들어온 글자로 정한다.
-    if (e.data && e.inputType !== 'insertFromPaste' && !switched) {
-      const c = e.data.slice(-1);
-      if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(c)) hangul = true;
-      else if (/[a-z]/i.test(c)) hangul = false;
-      show();
-    }
-    move();
-  });
-  document.addEventListener('selectionchange', () => { if (document.activeElement === input && !demo) move(); });
-  input.addEventListener('selectionchange', () => { if (!demo) move(); });
   new ResizeObserver(() => move(true)).observe(box);
 
   badge.hidden = false;
-  setDemo(!input.value && document.activeElement !== input);
+  caret.hidden = false;
+  start();
   document.fonts.ready.then(() => move(true));
 
   // 녹화 영상: 파일 하나에 세 프로그램이 이어져 있어 구간을 나눠 차례로 보여 준다.
