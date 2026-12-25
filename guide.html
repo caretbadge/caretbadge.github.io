@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://caretbadge.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -40,13 +40,13 @@
 <li><i class="badge" data-s="en" aria-hidden="true"></i> 영문</li>
 <li><i class="badge" data-s="caps" aria-hidden="true"></i> 영문에서 Caps Lock을 켰을 때</li>
 </ul>
-<video src="media/typing.mp4" poster="media/typing.webp" autoplay muted loop playsinline aria-label="메모장, Chrome, VS Code에서 커서 옆 배지가 바뀌는 화면"></video>
+<video src="media/typing.mp4?v=3" poster="media/typing.webp" id="video" width="760" height="440" controls muted loop playsinline preload="metadata" aria-label="메모장, Chrome, VS Code, Windows Terminal에서 커서 옆 배지가 바뀌는 화면"></video>
 
 <h2>CaretBadge를 쓸 수 있는 환경</h2>
 <ul class="plain">
 <li>Windows 11 64비트</li>
 <li>한국어 Microsoft 입력기와 영어 키보드</li>
-<li>메모장, Chrome, VS Code, 파일 탐색기, 카카오톡에서 작동을 확인했습니다.</li>
+<li>메모장, Chrome, VS Code, Windows Terminal, 파일 탐색기, 카카오톡에서 작동을 확인했습니다.</li>
 </ul>
 <p>비밀번호 칸, 관리자 권한으로 실행한 프로그램, 시작 메뉴 검색창에서는 표시되지 않습니다.</p>
 <p class="get"><a class="pill" id="get" href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a> <a href="./">CaretBadge 소개</a></p>
@@ -56,6 +56,10 @@
 <a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfiV-cUS2V1qbjBLYFLqLvAKauqOTU5kltQAujyNuQDCvdOBg/viewform">의견 보내기</a>
 </footer>
-<script>if (navigator.userAgent.includes('Windows NT')) document.getElementById('get').href = 'https://get.microsoft.com/installer/download/9P3W7KSWB28F';</script>
+<script>
+// 동작 줄이기를 켠 방문자에게는 자동으로 재생하지 않는다. 정지는 영상의 재생 막대로 한다.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('video').play().catch(() => {});
+if (navigator.userAgent.includes('Windows NT')) document.getElementById('get').href = 'https://get.microsoft.com/installer/download/9P3W7KSWB28F';
+</script>
 </body>
 </html>

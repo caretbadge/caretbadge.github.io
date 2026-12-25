@@ -253,6 +253,8 @@ footer p{margin-right:auto;font-weight:600}
   .text{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){footer p{flex-basis:100%}.shapes .badge{--z:64px}.themes{font-size:.875rem;justify-content:space-between}}
+/* 좁은 휴대폰에서도 영상 끝의 배지가 잘리지 않게 화면 폭을 다 쓴다. */
+@media(max-width:380px){.apps video{width:calc(100% + 32px);margin:0 -16px;border-radius:0}}
 @media(max-width:360px){.k-han{left:-22px;top:12px}.deco .d-en{--z:40px;right:12px;top:44px}.themes span{gap:7px}.cards li{padding:20px}.places{gap:16%;font-size:2.125rem}.places i{height:40px}.places .badge{top:38px}}
 /* 크기와 위치 변화만 끄고 색과 투명도 전환은 남긴다 */
 @media(prefers-reduced-motion:reduce){

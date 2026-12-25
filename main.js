@@ -136,9 +136,9 @@
   start();
   document.fonts.ready.then(() => move(true));
 
-  // 녹화 영상: 파일 하나에 세 프로그램이 이어져 있어 구간을 나눠 차례로 보여 준다.
+  // 녹화 영상: 파일 하나에 네 프로그램이 이어져 있어 구간을 나눠 차례로 보여 준다.
   const video = $('video'), toggle = $('toggle'), list = $('list');
-  const parts = [[0, 6.55], [6.68, 12.28], [12.42, 17.95]];
+  const parts = [[0, 6.55], [6.68, 12.28], [12.42, 17.95], [18.03, 25.05]];
   const items = [...list.querySelectorAll('.item')];
   let part = 0, held = still.matches, inView = false;
 
