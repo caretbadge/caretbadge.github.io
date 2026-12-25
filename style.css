@@ -263,16 +263,3 @@ footer p{margin-right:auto;font-weight:600}
   .pill:active,.arrows button:active{scale:none!important}
   .key.down span{transform:none}
 }
-
-/* 안내 페이지 */
-.guide{max-width:calc(680px + var(--side)*2);margin-inline:auto;padding:clamp(56px,9vh,88px) var(--side) 0}
-.guide h1{font-size:clamp(1.875rem,4vw,2.75rem);line-height:1.25;letter-spacing:-.04em;text-wrap:balance}
-.guide h2{margin-top:56px;font-size:1.5rem}
-.guide p{margin-top:14px}
-.guide h1+p{margin-top:24px}
-.guide b{font-weight:600}
-.guide .states{justify-content:flex-start;margin-top:20px;padding:0}
-.guide video{height:auto;margin-top:28px}
-.plain{margin-top:14px;padding-left:1.2em;list-style:disc}
-.guide .get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
-.guide h1 span{display:inline-block}

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CaretBadge - 커서 옆 한영 표시 프로그램 (Windows 11)</title>
-<meta name="description" content="글을 칠 때 커서 옆에 한영 상태를 표시하는 Windows 11 프로그램입니다. 한글은 가, 영문은 A. 무료.">
+<meta name="description" content="윈도우 11에서 글을 칠 때 커서 옆에 한영 상태를 표시하는 무료 프로그램입니다. 한글은 가, 영문은 A.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="CaretBadge">
 <meta property="og:title" content="CaretBadge - 커서 옆 한영 표시 프로그램 (Windows 11)">
-<meta property="og:description" content="글을 칠 때 커서 옆에 한영 상태를 표시하는 Windows 11 프로그램입니다. 한글은 가, 영문은 A. 무료.">
+<meta property="og:description" content="윈도우 11에서 글을 칠 때 커서 옆에 한영 상태를 표시하는 무료 프로그램입니다. 한글은 가, 영문은 A.">
 <link rel="canonical" href="https://caretbadge.github.io/">
 <meta property="og:url" content="https://caretbadge.github.io/">
 <meta property="og:image" content="https://caretbadge.github.io/og.png">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/caretbadge-sans-semibold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -35,7 +35,7 @@
 <main id="main">
 <section class="hero">
 <h1>커서 옆<br>한/영 표시</h1>
-<p class="lead">한글인지 영문인지, <span>커서 옆에서 바로 확인해 보세요.</span></p>
+<p class="lead">한글인지 영문인지, <span>커서 옆에서 바로 확인하세요.</span></p>
 <div class="actions"><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a></div>
 <p class="os">Windows 11 지원</p>
 
@@ -75,7 +75,7 @@
 </div>
 <figure>
 <video id="video" src="media/typing.mp4?v=3" poster="media/typing.webp" width="760" height="440" muted playsinline preload="metadata" aria-label="메모장, Chrome 주소창, VS Code, Windows Terminal에서 한글과 영문을 바꿔 가며 입력하는 화면. 커서 옆 배지가 가와 A로 바뀐다."></video>
-<figcaption>실제 녹화 화면. 배지는 실제 크기이고 설정은 기본값입니다.<button type="button" id="toggle" hidden>재생</button></figcaption>
+<figcaption>실제 녹화 화면<button type="button" id="toggle" hidden>재생</button></figcaption>
 </figure>
 </section>
 
@@ -86,9 +86,9 @@
 <button type="button" aria-label="다음 카드"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
 </div>
 <ul class="cards" id="cards" tabindex="0" aria-label="설정 항목">
-<li><h3>모양</h3><p>물방울, 원, 둥근 사각형 중에서 고릅니다.</p>
+<li><h3>모양</h3><p>물방울, 원, 둥근 사각형 중에서 선택합니다.</p>
 <div class="art shapes" aria-hidden="true"><b class="badge"></b><b class="badge round"></b><b class="badge square"></b></div></li>
-<li><h3>색상</h3><p>테마는 10종입니다. 한글, 영문, Caps Lock 색을 따로 지정할 수도 있습니다.</p>
+<li><h3>색상</h3><p>원하는 색상을 고르세요. 커스텀 색상도 가능합니다.</p>
 <div class="art themes" aria-hidden="true">
 <span style="--a:#3a6fd8;--b:#d97706;--c:#c2185b">기본</span>
 <span style="--a:#60a5fa;--b:#fbbf24;--c:#f472b6">파스텔</span>
@@ -101,9 +101,9 @@
 <span style="--a:#57534e;--b:#ca8a04;--c:#9f1239">빈티지</span>
 <span style="--a:#005ab5;--b:#374151;--c:#dc3220">고대비</span>
 </div></li>
-<li><h3>크기</h3><p>50%부터 300%까지 조절합니다.</p>
+<li><h3>크기</h3><p>50%부터 300%까지 조절 가능합니다.</p>
 <div class="art sizes" aria-hidden="true"><span><b class="badge" style="--z:9px"></b>50%</span><span><b class="badge" style="--z:18px"></b>100%</span><span><b class="badge" style="--z:36px"></b>200%</span><span><b class="badge" style="--z:54px"></b>300%</span></div></li>
-<li><h3>위치</h3><p>커서 오른쪽 아래와 오른쪽 위 중에서 정합니다.</p>
+<li><h3>위치</h3><p>커서 오른쪽 아래 혹은 위에 배치 가능합니다.</p>
 <div class="art places" aria-hidden="true"><span>강릉<i></i><b class="badge"></b></span><span class="up">강릉<i></i><b class="badge"></b></span></div></li>
 </ul>
 <form class="win" id="win" autocomplete="off" aria-label="배지 설정 해 보기" hidden>
@@ -129,17 +129,18 @@
 <h2>Windows 11에서 무료로 시작하세요</h2>
 <div>
 <p><a class="pill" data-get href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a></p>
-<p>Windows에서 버튼을 누르면 설치 파일을 내려받습니다. <a href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Microsoft Store 페이지</a>에서 설치할 수도 있습니다.</p>
+<p><a href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Microsoft Store 페이지</a>에서도 설치할 수 있습니다.</p>
 <p>CaretBadge는 입력 커서 옆에 한영 상태를 표시하는 무료 프로그램입니다. Windows 11 64비트에서 한국어 Microsoft 입력기와 영어 키보드를 지원합니다.</p>
-<p>처음 실행하면 환영 창이 열리고 작업 표시줄 오른쪽에 아이콘이 생깁니다. 배지 끄기, 설정, 종료는 이 아이콘을 눌러서 합니다. Windows를 켤 때 함께 실행할지는 환영 창에서 고릅니다.</p>
+<p>메모장, Chrome, VS Code, Windows Terminal, 파일 탐색기, 카카오톡에서 작동을 확인했습니다. 비밀번호 칸, 관리자 권한으로 실행한 프로그램, 시작 메뉴 검색창 등 일부 환경에서는 표시되지 않습니다.</p>
+<p>최초 실행 시, 작업 표시줄 오른쪽 하단에 아이콘이 생깁니다. 이 아이콘을 클릭하여 설정 창을 열 수 있습니다.</p>
 </div>
 </section>
 
 <section class="wrap text" id="privacy">
 <h2>개인정보</h2>
 <div>
-<p>입력한 글자와 창 제목을 저장하거나 보내지 않습니다. 앱에는 인터넷으로 데이터를 보내는 기능이 없습니다.</p>
-<p>커서 위치를 계산하려고 입력칸 내용을 메모리에서 잠깐 읽는 경우가 있습니다. 길이, 글자 종류, 위치만 쓰고 바로 버립니다. 설정과 동작 기록은 PC에만 남습니다.</p>
+<p>입력한 글자와 창 제목을 저장하거나 보내지 않습니다. 앱에는 인터넷으로 데이터를 보내는 기능은 없습니다.</p>
+<p>커서 위치를 계산하기 위해 입력칸 내용을 메모리에서 일시적으로 읽는 경우가 있습니다. 길이, 글자 종류, 위치에만 사용되고 바로 삭제됩니다.</p>
 <p><a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a></p>
 </div>
 </section>
@@ -147,7 +148,6 @@
 
 <footer>
 <p>CaretBadge</p>
-<a href="guide.html">한영 상태 확인 방법</a>
 <a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfiV-cUS2V1qbjBLYFLqLvAKauqOTU5kltQAujyNuQDCvdOBg/viewform">의견 보내기</a>
 </footer>

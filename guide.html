@@ -3,63 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>윈도우 11에서 한영 상태를 확인하는 방법 - CaretBadge</title>
-<meta name="description" content="작업 표시줄에서 보는 방법과 커서 옆에 표시하는 방법을 정리했습니다. Windows 11 기준입니다.">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="CaretBadge">
-<meta property="og:title" content="윈도우 11에서 한영 상태를 확인하는 방법">
-<meta property="og:description" content="작업 표시줄에서 보는 방법과 커서 옆에 표시하는 방법을 정리했습니다. Windows 11 기준입니다.">
-<link rel="canonical" href="https://caretbadge.github.io/guide.html">
-<meta property="og:url" content="https://caretbadge.github.io/guide.html">
-<meta property="og:image" content="https://caretbadge.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
+<title>CaretBadge</title>
+<!-- 없어진 안내 페이지의 옛 주소. 메인으로 바로 보낸다. -->
+<meta http-equiv="refresh" content="0; url=./">
+<link rel="canonical" href="https://caretbadge.github.io/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header class="top">
-<a class="brand" href="./"><img src="icon.svg" width="28" height="28" alt="">CaretBadge</a>
-<a class="pill small" href="./#install">설치 안내</a>
-</header>
-<main class="guide">
-<h1>윈도우 11에서 <span>한영 상태를 확인하는 방법</span></h1>
-<p>한글을 치려는데 영문이 나오면 지우고 다시 쳐야 합니다. 치기 전에 한영 상태를 확인해 보세요.</p>
-
-<h2>1. 작업 표시줄에서 보기</h2>
-<p>작업 표시줄 오른쪽, 시계 옆의 입력기 아이콘을 확인하세요. <b>가</b>가 보이면 한글, <b>A</b>가 보이면 영문입니다. 한/영 키나 아이콘을 누르면 바뀝니다.</p>
-<p>따로 설치할 것은 없습니다. 다만 글을 치다가 화면 구석을 봐야 합니다.</p>
-
-<h2>2. 마우스 포인터 옆에 표시하기</h2>
-<p>한영 상태가 마우스 포인터를 따라다니게 해 주는 프로그램이 있습니다. 포인터가 글을 치는 자리에서 멀리 있으면 그쪽을 따로 봐야 합니다.</p>
-
-<h2>3. 입력 커서 옆에 표시하기</h2>
-<p>글을 치는 자리에서 바로 보고 싶다면 입력 커서 옆에 표시해 보세요. 입력 커서는 글자가 들어갈 자리에서 깜빡이는 세로선입니다. CaretBadge를 설치하면 이 커서 옆에 배지가 나타납니다.</p>
-<ul class="states">
-<li><i class="badge" data-s="ko" aria-hidden="true"></i> 한글</li>
-<li><i class="badge" data-s="en" aria-hidden="true"></i> 영문</li>
-<li><i class="badge" data-s="caps" aria-hidden="true"></i> 영문에서 Caps Lock을 켰을 때</li>
-</ul>
-<video src="media/typing.mp4?v=3" poster="media/typing.webp" id="video" width="760" height="440" controls muted loop playsinline preload="metadata" aria-label="메모장, Chrome, VS Code, Windows Terminal에서 커서 옆 배지가 바뀌는 화면"></video>
-
-<h2>CaretBadge를 쓸 수 있는 환경</h2>
-<ul class="plain">
-<li>Windows 11 64비트</li>
-<li>한국어 Microsoft 입력기와 영어 키보드</li>
-<li>메모장, Chrome, VS Code, Windows Terminal, 파일 탐색기, 카카오톡에서 작동을 확인했습니다.</li>
-</ul>
-<p>비밀번호 칸, 관리자 권한으로 실행한 프로그램, 시작 메뉴 검색창에서는 표시되지 않습니다.</p>
-<p class="get"><a class="pill" id="get" href="https://apps.microsoft.com/detail/9P3W7KSWB28F">Windows용 다운로드</a> <a href="./">CaretBadge 소개</a></p>
-</main>
-<footer>
-<p>CaretBadge</p>
-<a href="https://gc757577.github.io/caretbadge-privacy/">개인정보처리방침</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSfiV-cUS2V1qbjBLYFLqLvAKauqOTU5kltQAujyNuQDCvdOBg/viewform">의견 보내기</a>
-</footer>
-<script>
-// 동작 줄이기를 켠 방문자에게는 자동으로 재생하지 않는다. 정지는 영상의 재생 막대로 한다.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('video').play().catch(() => {});
-if (navigator.userAgent.includes('Windows NT')) document.getElementById('get').href = 'https://get.microsoft.com/installer/download/9P3W7KSWB28F';
-</script>
+<p><a href="./">CaretBadge 소개 페이지로 이동</a></p>
 </body>
 </html>
